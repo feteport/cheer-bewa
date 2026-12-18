@@ -12,7 +12,7 @@ export type ChannelListing = {
   color: string;
   description: string;
   seller: string;
-  status: "demo";
+  status: "demo" | "pending_review" | "verified";
 };
 
 export const channelListings: ChannelListing[] = [
