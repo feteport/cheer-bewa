@@ -29,8 +29,8 @@ const initialForm: ListingForm = {
 
 export default function PostPage() {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState<ListingForm>(initialForm);
-
+const [priceError, setPriceError] = useState("");
+const [form, setForm] = useState<ListingForm>(initialForm);
   function handleChange(
     event: ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -44,12 +44,27 @@ export default function PostPage() {
     }));
 
     setSubmitted(false);
+    setPriceError("");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
+  event.preventDefault();
+
+  const price = Number(form.price);
+
+  if (
+    !form.price.trim() ||
+    !Number.isInteger(price) ||
+    price < 500
+  ) {
+    setSubmitted(false);
+    setPriceError("Minimum listing price must be 500 ETB.");
+    return;
   }
+
+  setPriceError("");
+  setSubmitted(true);
+}
 
   const inputClass =
     "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
@@ -123,6 +138,7 @@ export default function PostPage() {
               <option value="Telegram">Telegram</option>
               <option value="Facebook">Facebook</option>
               <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
             </select>
           </div>
 
@@ -230,17 +246,30 @@ export default function PostPage() {
                 Expected Price (ETB)
               </label>
 
-              <input
-                id="price"
-                name="price"
-                type="number"
-                min="0"
-                step="1"
-                value={form.price}
-                onChange={handleChange}
-                placeholder="Enter indicative price"
-                className={inputClass}
-              />
+          <input
+  id="price"
+  name="price"
+  type="number"
+  min="500"
+  step="1"
+  required
+  value={form.price}
+  onChange={handleChange}
+  placeholder="Minimum 500 ETB"
+  aria-describedby="price-error"
+  aria-invalid={Boolean(priceError)}
+  className={inputClass}
+/>
+
+{priceError && (
+  <p
+    id="price-error"
+    role="alert"
+    className="mt-2 text-sm font-medium text-red-600"
+  >
+    {priceError}
+  </p>
+)}
             </div>
 
             <div>
