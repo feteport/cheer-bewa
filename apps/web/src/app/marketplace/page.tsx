@@ -6,14 +6,13 @@ import Link from "next/link";
 import { channelListings } from "@/lib/listings";
 import ChannelListingCard from "@/components/ChannelListingCard";
 
-const listings = channelListings;
-
 const categories = [
   "All Channels",
   "YouTube",
   "Telegram",
   "Facebook",
   "Instagram",
+  "TikTok",
 ];
 
 export default function MarketplacePage() {
@@ -23,7 +22,7 @@ export default function MarketplacePage() {
   const filteredListings = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
-    return listings.filter((listing) => {
+    return channelListings.filter((listing) => {
       const matchesCategory =
         activeCategory === "All Channels" ||
         listing.platform === activeCategory;
@@ -41,10 +40,7 @@ export default function MarketplacePage() {
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link
-            href="/"
-            className="text-2xl font-black tracking-tight text-blue-700"
-          >
+          <Link href="/" className="text-2xl font-black tracking-tight text-blue-700">
             CHEER-BEWA<span className="text-amber-500">.</span>
           </Link>
 
@@ -52,14 +48,9 @@ export default function MarketplacePage() {
             <Link href="/" className="text-slate-600 hover:text-blue-700">
               Home
             </Link>
-
-            <Link
-              href="/messages"
-              className="text-slate-600 hover:text-blue-700"
-            >
+            <Link href="/messages" className="text-slate-600 hover:text-blue-700">
               Messages
             </Link>
-
             <Link
               href="/post"
               className="rounded-xl bg-blue-700 px-4 py-2.5 text-white transition hover:bg-blue-800"
@@ -115,7 +106,6 @@ export default function MarketplacePage() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-7">
           <h2 className="text-2xl font-bold">Explore Channels</h2>
-
           <p className="mt-2 text-sm text-slate-500">
             Browse channel listings by platform.
           </p>
@@ -144,7 +134,6 @@ export default function MarketplacePage() {
 
         <div className="mb-5 flex items-center justify-between">
           <h3 className="text-lg font-bold">Featured Listings</h3>
-
           <span className="text-sm text-slate-500" aria-live="polite">
             {filteredListings.length} results
           </span>
@@ -153,11 +142,9 @@ export default function MarketplacePage() {
         {filteredListings.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <p className="font-semibold">No channels found</p>
-
             <p className="mt-2 text-sm text-slate-500">
               Try another search or category.
             </p>
-
             <button
               type="button"
               onClick={() => {
@@ -194,7 +181,6 @@ export default function MarketplacePage() {
           <h2 className="font-bold text-amber-950">
             Trust and platform compliance
           </h2>
-
           <p className="mt-2 text-sm leading-6 text-amber-900">
             These are demonstration listings, not verified offers. Any
             account or channel transfer must first comply with the relevant

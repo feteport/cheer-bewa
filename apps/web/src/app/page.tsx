@@ -1,11 +1,12 @@
-
 import Link from "next/link";
+import PlatformIcon from "@/components/PlatformIcon";
 
 const platforms = [
-  { icon: "▶️", name: "YouTube", desc: "Video channels" },
-  { icon: "✈️", name: "Telegram", desc: "Communities & channels" },
-  { icon: "📸", name: "Instagram", desc: "Creator audiences" },
-  { icon: "📘", name: "Facebook", desc: "Pages & communities" },
+  { name: "YouTube", desc: "Video channels" },
+  { name: "Telegram", desc: "Communities & channels" },
+  { name: "Instagram", desc: "Creator audiences" },
+  { name: "Facebook", desc: "Pages & communities" },
+  { name: "TikTok", desc: "Short video creators" },
 ];
 
 const secondaryCategories = [
@@ -72,19 +73,22 @@ Discover <span className="text-blue-300">.</span> Connect <span className="text-
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {platforms.map((platform) => (
-            <Link
-              key={platform.name}
-              href="/marketplace"
-              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-md"
-            >
-              <span className="text-3xl">{platform.icon}</span>
-              <h3 className="mt-3 font-bold">{platform.name}</h3>
-              <p className="mt-1 text-sm text-slate-500">{platform.desc}</p>
-            </Link>
-          ))}
-        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+  {platforms.map((platform) => (
+    <Link
+      key={platform.name}
+      href="/marketplace"
+      className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-md"
+    >
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50">
+        <PlatformIcon platform={platform.name} size={32} />
+      </div>
+
+      <h3 className="mt-3 font-bold">{platform.name}</h3>
+      <p className="mt-1 text-sm text-slate-500">{platform.desc}</p>
+    </Link>
+  ))}
+</div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-10">

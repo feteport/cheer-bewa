@@ -1,4 +1,3 @@
-
 export type ChannelListing = {
   id: string;
   platform: string;
@@ -12,7 +11,7 @@ export type ChannelListing = {
   color: string;
   description: string;
   seller: string;
-  status: "demo" | "pending_review" | "verified";
+  status: "demo";
 };
 
 export const channelListings: ChannelListing[] = [
@@ -74,6 +73,21 @@ export const channelListings: ChannelListing[] = [
     color: "bg-blue-50 text-blue-600",
     description: "Demonstration listing for a digital marketing Facebook community.",
     seller: "Demo Seller 04",
+    status: "demo",
+  },
+  {
+    id: "channel-005",
+    platform: "TikTok",
+    icon: "♪",
+    title: "Ethiopian Short Video Community",
+    niche: "Entertainment",
+    followers: "22.6K",
+    engagement: "10.4%",
+    price: "ETB 32,000",
+    location: "Ethiopia",
+    color: "bg-slate-100 text-slate-900",
+    description: "Demonstration listing for an Ethiopian TikTok short-video audience.",
+    seller: "Demo Seller 05",
     status: "demo",
   },
 ];

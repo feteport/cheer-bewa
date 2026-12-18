@@ -1,4 +1,4 @@
-
+import PlatformIcon from "@/components/PlatformIcon";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -18,26 +18,30 @@ async function ListingContent({
 
   return (
     <div className="mt-7 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 p-8 text-white sm:p-12">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={`rounded-xl px-4 py-2 text-sm font-bold ${listing.color}`}>
-            {listing.icon} {listing.platform}
-          </span>
-          <span className="rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950">
-            DEMO LISTING
-          </span>
-        </div>
+  <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 p-8 text-white sm:p-12">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ${listing.color}`}>
+        <PlatformIcon platform={listing.platform} size={22} />
+        {listing.platform}
+      </span>
 
-        <div className="mt-10 text-6xl">{listing.icon}</div>
+      <span className="rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950">
+        DEMO LISTING
+      </span>
+    </div>
 
-        <h1 className="mt-5 max-w-2xl text-3xl font-black sm:text-4xl">
-          {listing.title}
-        </h1>
+    <div className="mt-10 flex h-20 w-20 items-center justify-center rounded-2xl bg-white">
+      <PlatformIcon platform={listing.platform} size={52} />
+    </div>
 
-        <p className="mt-3 text-blue-100">
-          {listing.niche} · {listing.location}
-        </p>
-      </div>
+    <h1 className="mt-5 max-w-2xl text-3xl font-black sm:text-4xl">
+      {listing.title}
+    </h1>
+
+    <p className="mt-3 text-blue-100">
+      {listing.niche} · {listing.location}
+    </p>
+  </div>
 
       <div className="p-5 sm:p-8">
         <h2 className="text-lg font-bold">Channel Overview</h2>
