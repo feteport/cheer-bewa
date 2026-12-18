@@ -39,7 +39,7 @@ export default function Home() {
           </p>
 
           <h1 className="text-3xl font-extrabold sm:text-5xl">
-            Discover. Connect. Grow.
+            Discover Connect Grow
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-blue-100">
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t bg-white px-4 py-6 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} CHEER-BEWA. Built for Ethiopia.
+        © 2026 CHEER-BEWA. Built for Ethiopia.
       </footer>
 
       <nav
