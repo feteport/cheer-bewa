@@ -3,57 +3,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { channelListings } from "@/lib/listings";
 
-const listings = [
-  {
-    id: "channel-001",
-    platform: "YouTube",
-    icon: "▶️",
-    title: "Technology & Education Channel",
-    niche: "Technology",
-    followers: "25.4K",
-    engagement: "8.2%",
-    price: "ETB 45,000",
-    location: "Addis Ababa",
-    color: "bg-red-50 text-red-600",
-  },
-  {
-    id: "channel-002",
-    platform: "Telegram",
-    icon: "✈️",
-    title: "Ethiopian Business Community",
-    niche: "Business",
-    followers: "18.2K",
-    engagement: "12.5%",
-    price: "ETB 28,000",
-    location: "Ethiopia",
-    color: "bg-sky-50 text-sky-600",
-  },
-  {
-    id: "channel-003",
-    platform: "Instagram",
-    icon: "📸",
-    title: "Travel & Lifestyle Audience",
-    niche: "Lifestyle",
-    followers: "32.8K",
-    engagement: "6.7%",
-    price: "ETB 38,000",
-    location: "Ethiopia",
-    color: "bg-pink-50 text-pink-600",
-  },
-  {
-    id: "channel-004",
-    platform: "Facebook",
-    icon: "📘",
-    title: "Digital Marketing Community",
-    niche: "Marketing",
-    followers: "41.5K",
-    engagement: "9.1%",
-    price: "ETB 52,000",
-    location: "Addis Ababa",
-    color: "bg-blue-50 text-blue-600",
-  },
-];
+const listings = channelListings;
 
 const categories = [
   "All Channels",

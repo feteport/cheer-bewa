@@ -1,18 +1,8 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
-
-const listing = {
-  title: "Premium Wireless Router",
-  type: "Product",
-  price: "ETB 4,500",
-  location: "Addis Ababa, Ethiopia",
-  seller: "Example Seller",
-  category: "Networking",
-  condition: "Brand New",
-  description:
-    "A quality wireless networking product suitable for home and small office use. Contact the seller for more information and availability.",
-};
+import { notFound } from "next/navigation";
+import { channelListings } from "@/lib/listings";
 
 async function ListingContent({
   params,
@@ -20,68 +10,108 @@ async function ListingContent({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const listing = channelListings.find((item) => item.id === id);
+
+  if (!listing) {
+    notFound();
+  }
 
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="flex h-64 items-center justify-center bg-blue-50 text-7xl">
-        📦
-      </div>
-
-      <div className="p-5 sm:p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-            {listing.type}
+    <div className="mt-7 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 p-8 text-white sm:p-12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className={`rounded-xl px-4 py-2 text-sm font-bold ${listing.color}`}>
+            {listing.icon} {listing.platform}
           </span>
-          <span className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600">
-            {listing.condition}
+          <span className="rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950">
+            DEMO LISTING
           </span>
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold sm:text-3xl">
+        <div className="mt-10 text-6xl">{listing.icon}</div>
+
+        <h1 className="mt-5 max-w-2xl text-3xl font-black sm:text-4xl">
           {listing.title}
         </h1>
 
-        <p className="mt-3 text-2xl font-bold text-blue-700">
-          {listing.price}
+        <p className="mt-3 text-blue-100">
+          {listing.niche} · {listing.location}
         </p>
+      </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 border-y border-gray-100 py-5 sm:grid-cols-2">
-          <div>
-            <p className="text-xs text-gray-400">Category</p>
-            <p className="mt-1 font-medium">{listing.category}</p>
+      <div className="p-5 sm:p-8">
+        <h2 className="text-lg font-bold">Channel Overview</h2>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl bg-slate-50 p-4">
+            <p className="text-xs text-slate-500">Followers</p>
+            <p className="mt-2 text-xl font-black">{listing.followers}</p>
           </div>
 
-          <div>
-            <p className="text-xs text-gray-400">Location</p>
-            <p className="mt-1 font-medium">{listing.location}</p>
+          <div className="rounded-2xl bg-slate-50 p-4">
+            <p className="text-xs text-slate-500">Engagement</p>
+            <p className="mt-2 text-xl font-black">{listing.engagement}</p>
+          </div>
+
+          <div className="col-span-2 rounded-2xl bg-blue-50 p-4 sm:col-span-1">
+            <p className="text-xs text-slate-500">Indicative Price</p>
+            <p className="mt-2 text-xl font-black text-blue-700">
+              {listing.price}
+            </p>
           </div>
         </div>
 
-        <section className="mt-6">
-          <h2 className="text-lg font-bold">Description</h2>
-          <p className="mt-2 leading-7 text-gray-600">
+        <section className="mt-8">
+          <h2 className="text-lg font-bold">About This Channel</h2>
+          <p className="mt-3 leading-7 text-slate-600">
             {listing.description}
           </p>
         </section>
 
-        <section className="mt-7 rounded-xl bg-gray-50 p-4">
-          <p className="text-xs text-gray-400">Seller</p>
-          <h2 className="mt-1 font-semibold">{listing.seller}</h2>
-          <p className="mt-1 text-sm text-gray-500">
-            CHEER-BEWA Marketplace Member
-          </p>
+        <section className="mt-7 rounded-2xl border border-slate-200 p-5">
+          <h2 className="font-bold">Listing Information</h2>
+          <div className="mt-4 space-y-3 text-sm">
+            <div className="flex justify-between gap-3">
+              <span className="text-slate-500">Platform</span>
+              <span className="font-semibold">{listing.platform}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-slate-500">Category</span>
+              <span className="font-semibold">{listing.niche}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-slate-500">Location</span>
+              <span className="font-semibold">{listing.location}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-slate-500">Seller</span>
+              <span className="font-semibold">{listing.seller}</span>
+            </div>
+          </div>
         </section>
+
+        <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <h2 className="font-bold text-amber-950">
+            Trust & Safety Notice
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-amber-900">
+            This is a demonstration listing, not a verified offer.
+            Ownership, platform rules and applicable laws must be
+            reviewed before any channel transfer. Never share
+            passwords, OTPs or recovery codes.
+          </p>
+        </div>
 
         <button
           type="button"
           disabled
-          className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white opacity-50"
+          className="mt-7 w-full rounded-xl bg-blue-700 px-5 py-4 font-bold text-white opacity-50"
         >
           Contact Seller — Coming Soon
         </button>
 
-        <p className="mt-4 text-center text-xs text-gray-400">
-          Listing ID: {id}
+        <p className="mt-4 text-center text-xs text-slate-400">
+          Listing ID: {listing.id}
         </p>
       </div>
     </div>
@@ -94,27 +124,27 @@ export default function ListingDetailsPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-8 text-gray-900">
-      <div className="mx-auto max-w-3xl">
+    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
+      <div className="mx-auto max-w-4xl">
         <Link
-          href="/"
-          className="text-sm font-medium text-blue-600 hover:underline"
+          href="/marketplace"
+          className="text-sm font-semibold text-blue-700 hover:underline"
         >
-          ← Back to Home
+          ← Back to Marketplace
         </Link>
 
         <Suspense
           fallback={
-            <p className="mt-6 text-center text-gray-500">
-              Loading listing...
+            <p className="mt-8 text-center text-slate-500">
+              Loading channel details...
             </p>
           }
         >
           <ListingContent params={params} />
         </Suspense>
 
-        <p className="mt-6 text-center text-xs text-gray-400">
-          CHEER-BEWA Listing Details Prototype
+        <p className="mt-6 text-center text-xs text-slate-400">
+          CHEER-BEWA · Discover. Connect. Grow.
         </p>
       </div>
     </main>
