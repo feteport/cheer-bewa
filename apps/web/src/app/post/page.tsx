@@ -1,6 +1,7 @@
 
 "use client";
 
+import ChannelListingCard from "@/components/ChannelListingCard";
 import Link from "next/link";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
@@ -343,98 +344,24 @@ export default function PostPage() {
                 </p>
               </div>
 
-              <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
-                <div className="flex items-center justify-between bg-gradient-to-r from-slate-950 to-blue-800 p-5 text-white">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-blue-200">
-                      CHEER-BEWA MARKETPLACE
-                    </p>
-
-                    <h2 className="mt-2 text-xl font-black">
-                      Listing Preview
-                    </h2>
-                  </div>
-
-                  <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-amber-950">
-                    DEMO
-                  </span>
-                </div>
-
-                <div className="space-y-5 p-5 sm:p-7">
-                  <div>
-                    <p className="text-sm font-semibold text-blue-700">
-                      {form.platform} · {form.niche}
-                    </p>
-
-                    <h3 className="mt-2 break-words text-2xl font-black text-slate-900">
-                      {form.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-500">
-                      📍 {form.location}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <div className="rounded-2xl bg-slate-50 p-4">
-                      <p className="text-xs text-slate-500">
-                        Followers
-                      </p>
-
-                      <p className="mt-1 text-xl font-black text-slate-900">
-                        {Number(form.followers).toLocaleString()}
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl bg-slate-50 p-4">
-                      <p className="text-xs text-slate-500">
-                        Engagement
-                      </p>
-
-                      <p className="mt-1 text-xl font-black text-slate-900">
-                        {form.engagement
-                          ? `${form.engagement}%`
-                          : "Not provided"}
-                      </p>
-                    </div>
-
-                    <div className="col-span-2 rounded-2xl bg-blue-50 p-4 sm:col-span-1">
-                      <p className="text-xs text-blue-700">
-                        Expected Price
-                      </p>
-
-                      <p className="mt-1 break-words text-xl font-black text-blue-800">
-                        {form.price
-                          ? `ETB ${Number(form.price).toLocaleString()}`
-                          : "Price not specified"}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-slate-900">
-                      About this Channel
-                    </h4>
-
-                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">
-                      {form.description}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-                    <p className="text-sm font-bold text-amber-950">
-                      Trust & Safety
-                    </p>
-
-                    <p className="mt-1 text-xs leading-6 text-amber-900">
-                      Demo information only. No ownership or account
-                      transfer is approved or guaranteed. Platform policy,
-                      legal and security reviews are required before any
-                      transfer.
-                    </p>
-                  </div>
-                </div>
-              </article>
+              <ChannelListingCard
+                platform={form.platform}
+                title={form.title}
+                niche={form.niche}
+                followers={Number(form.followers).toLocaleString()}
+                engagement={
+                  form.engagement
+                    ? `${form.engagement}%`
+                    : "Not provided"
+                }
+                price={
+                  form.price
+                    ? `ETB ${Number(form.price).toLocaleString()}`
+                    : "Price not specified"
+                }
+                location={form.location}
+                description={form.description}
+              />
             </div>
           )}
         </form>

@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { channelListings } from "@/lib/listings";
+import ChannelListingCard from "@/components/ChannelListingCard";
 
 const listings = channelListings;
 
@@ -20,15 +21,17 @@ export default function MarketplacePage() {
   const [search, setSearch] = useState("");
 
   const filteredListings = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+
     return listings.filter((listing) => {
       const matchesCategory =
         activeCategory === "All Channels" ||
         listing.platform === activeCategory;
 
-      const matchesSearch =
-        `${listing.title} ${listing.platform} ${listing.niche}`
-          .toLowerCase()
-          .includes(search.toLowerCase());
+      const searchableText =
+        `${listing.title} ${listing.platform} ${listing.niche} ${listing.location}`.toLowerCase();
+
+      const matchesSearch = searchableText.includes(normalizedSearch);
 
       return matchesCategory && matchesSearch;
     });
@@ -38,7 +41,10 @@ export default function MarketplacePage() {
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/" className="text-2xl font-black tracking-tight text-blue-700">
+          <Link
+            href="/"
+            className="text-2xl font-black tracking-tight text-blue-700"
+          >
             CHEER-BEWA<span className="text-amber-500">.</span>
           </Link>
 
@@ -46,12 +52,17 @@ export default function MarketplacePage() {
             <Link href="/" className="text-slate-600 hover:text-blue-700">
               Home
             </Link>
-            <Link href="/messages" className="text-slate-600 hover:text-blue-700">
+
+            <Link
+              href="/messages"
+              className="text-slate-600 hover:text-blue-700"
+            >
               Messages
             </Link>
+
             <Link
               href="/post"
-              className="rounded-xl bg-blue-700 px-4 py-2.5 text-white hover:bg-blue-800"
+              className="rounded-xl bg-blue-700 px-4 py-2.5 text-white transition hover:bg-blue-800"
             >
               + List Channel
             </Link>
@@ -81,11 +92,13 @@ export default function MarketplacePage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search channels, platforms or categories..."
+              aria-label="Search channel listings"
               className="min-h-14 flex-1 rounded-xl border border-white/20 bg-white px-5 text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-amber-400"
             />
+
             <Link
               href="/post"
-              className="flex min-h-14 items-center justify-center rounded-xl bg-amber-400 px-7 font-bold text-slate-950 hover:bg-amber-300"
+              className="flex min-h-14 items-center justify-center rounded-xl bg-amber-400 px-7 font-bold text-slate-950 transition hover:bg-amber-300"
             >
               List Your Channel
             </Link>
@@ -102,15 +115,21 @@ export default function MarketplacePage() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="mb-7">
           <h2 className="text-2xl font-bold">Explore Channels</h2>
+
           <p className="mt-2 text-sm text-slate-500">
             Browse channel listings by platform.
           </p>
         </div>
 
-        <div className="mb-8 flex gap-2 overflow-x-auto pb-2">
+        <div
+          className="mb-8 flex gap-2 overflow-x-auto pb-2"
+          aria-label="Filter channels by platform"
+        >
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
               className={`shrink-0 rounded-full px-5 py-3 text-sm font-semibold transition ${
                 activeCategory === category
@@ -125,7 +144,8 @@ export default function MarketplacePage() {
 
         <div className="mb-5 flex items-center justify-between">
           <h3 className="text-lg font-bold">Featured Listings</h3>
-          <span className="text-sm text-slate-500">
+
+          <span className="text-sm text-slate-500" aria-live="polite">
             {filteredListings.length} results
           </span>
         </div>
@@ -133,62 +153,37 @@ export default function MarketplacePage() {
         {filteredListings.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
             <p className="font-semibold">No channels found</p>
+
             <p className="mt-2 text-sm text-slate-500">
               Try another search or category.
             </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setActiveCategory("All Channels");
+              }}
+              className="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800"
+            >
+              Clear Filters
+            </button>
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredListings.map((listing) => (
-              <article
+              <ChannelListingCard
                 key={listing.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="flex items-center justify-between border-b border-slate-100 p-5">
-                  <span className={`rounded-xl px-3 py-2 text-sm font-bold ${listing.color}`}>
-                    {listing.icon} {listing.platform}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-400">
-                    DEMO LISTING
-                  </span>
-                </div>
-
-                <div className="p-5">
-                  <h3 className="min-h-14 text-lg font-bold">
-                    {listing.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-slate-500">
-                    {listing.niche} · {listing.location}
-                  </p>
-
-                  <div className="my-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">Followers</p>
-                      <p className="mt-1 font-bold">{listing.followers}</p>
-                    </div>
-                    <div className="rounded-xl bg-slate-50 p-3">
-                      <p className="text-xs text-slate-500">Engagement</p>
-                      <p className="mt-1 font-bold">{listing.engagement}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-                    <div>
-                      <p className="text-xs text-slate-500">Indicative price</p>
-                      <p className="text-lg font-black text-blue-700">
-                        {listing.price}
-                      </p>
-                    </div>
-                    <Link
-                      href={`/listing/${listing.id}`}
-                      className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              </article>
+                platform={listing.platform}
+                title={listing.title}
+                niche={listing.niche}
+                followers={listing.followers}
+                engagement={listing.engagement}
+                price={listing.price}
+                location={listing.location}
+                description={listing.description}
+                href={`/listing/${listing.id}`}
+              />
             ))}
           </div>
         )}
@@ -199,6 +194,7 @@ export default function MarketplacePage() {
           <h2 className="font-bold text-amber-950">
             Trust and platform compliance
           </h2>
+
           <p className="mt-2 text-sm leading-6 text-amber-900">
             These are demonstration listings, not verified offers. Any
             account or channel transfer must first comply with the relevant
