@@ -2,35 +2,50 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+
+type ListingForm = {
+  platform: string;
+  title: string;
+  niche: string;
+  followers: string;
+  engagement: string;
+  price: string;
+  location: string;
+  description: string;
+};
+
+const initialForm: ListingForm = {
+  platform: "",
+  title: "",
+  niche: "",
+  followers: "",
+  engagement: "",
+  price: "",
+  location: "",
+  description: "",
+};
 
 export default function PostPage() {
   const [submitted, setSubmitted] = useState(false);
-
-  const [form, setForm] = useState({
-    platform: "",
-    title: "",
-    niche: "",
-    followers: "",
-    engagement: "",
-    price: "",
-    location: "",
-    description: "",
-  });
+  const [form, setForm] = useState<ListingForm>(initialForm);
 
   function handleChange(
-    event: React.ChangeEvent<
+    event: ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) {
-    setForm({
-      ...form,
-      [event.target.name]: event.target.value,
-    });
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
     setSubmitted(false);
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
@@ -45,9 +60,10 @@ export default function PostPage() {
           <Link href="/" className="text-xl font-black text-blue-700">
             ⭐ CHEER-BEWA
           </Link>
+
           <Link
             href="/marketplace"
-            className="text-sm font-semibold text-slate-600 hover:text-blue-700"
+            className="text-sm font-semibold text-slate-600 transition hover:text-blue-700"
           >
             Marketplace →
           </Link>
@@ -59,9 +75,11 @@ export default function PostPage() {
           <p className="text-sm font-bold uppercase tracking-widest text-blue-300">
             CHEER-BEWA MARKETPLACE
           </p>
+
           <h1 className="mt-3 text-3xl font-black sm:text-4xl">
             Create Your Channel Listing
           </h1>
+
           <p className="mt-4 max-w-2xl leading-7 text-blue-100">
             Showcase your social media channel and connect with
             potential audiences, advertisers and collaborators.
@@ -75,17 +93,24 @@ export default function PostPage() {
           className="space-y-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
         >
           <div>
-            <h2 className="text-xl font-bold">Channel Information</h2>
+            <h2 className="text-xl font-bold">
+              Channel Information
+            </h2>
             <p className="mt-1 text-sm text-slate-500">
               Tell people about the channel you are listing.
             </p>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor="platform"
+              className="mb-2 block text-sm font-semibold"
+            >
               Social Media Platform *
             </label>
+
             <select
+              id="platform"
               name="platform"
               required
               value={form.platform}
@@ -101,10 +126,15 @@ export default function PostPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor="title"
+              className="mb-2 block text-sm font-semibold"
+            >
               Channel Name / Listing Title *
             </label>
+
             <input
+              id="title"
               name="title"
               required
               maxLength={100}
@@ -116,10 +146,15 @@ export default function PostPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor="niche"
+              className="mb-2 block text-sm font-semibold"
+            >
               Category / Niche *
             </label>
+
             <select
+              id="niche"
               name="niche"
               required
               value={form.niche}
@@ -141,13 +176,19 @@ export default function PostPage() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-semibold">
+              <label
+                htmlFor="followers"
+                className="mb-2 block text-sm font-semibold"
+              >
                 Followers / Subscribers *
               </label>
+
               <input
+                id="followers"
                 name="followers"
                 type="number"
                 min="0"
+                step="1"
                 required
                 value={form.followers}
                 onChange={handleChange}
@@ -157,10 +198,15 @@ export default function PostPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold">
+              <label
+                htmlFor="engagement"
+                className="mb-2 block text-sm font-semibold"
+              >
                 Engagement Rate (%)
               </label>
+
               <input
+                id="engagement"
                 name="engagement"
                 type="number"
                 min="0"
@@ -176,13 +222,19 @@ export default function PostPage() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm font-semibold">
+              <label
+                htmlFor="price"
+                className="mb-2 block text-sm font-semibold"
+              >
                 Expected Price (ETB)
               </label>
+
               <input
+                id="price"
                 name="price"
                 type="number"
                 min="0"
+                step="1"
                 value={form.price}
                 onChange={handleChange}
                 placeholder="Enter indicative price"
@@ -191,12 +243,18 @@ export default function PostPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold">
+              <label
+                htmlFor="location"
+                className="mb-2 block text-sm font-semibold"
+              >
                 Location *
               </label>
+
               <input
+                id="location"
                 name="location"
                 required
+                maxLength={100}
                 value={form.location}
                 onChange={handleChange}
                 placeholder="e.g. Addis Ababa"
@@ -206,10 +264,15 @@ export default function PostPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor="description"
+              className="mb-2 block text-sm font-semibold"
+            >
               Channel Description *
             </label>
+
             <textarea
+              id="description"
               name="description"
               required
               rows={5}
@@ -219,22 +282,31 @@ export default function PostPage() {
               placeholder="Describe your audience, content, activity and channel strengths..."
               className={inputClass}
             />
+
             <p className="mt-1 text-right text-xs text-slate-400">
               {form.description.length}/2000
             </p>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor="channel-image"
+              className="mb-2 block text-sm font-semibold"
+            >
               Channel Image
             </label>
+
             <input
+              id="channel-image"
               type="file"
               accept="image/png,image/jpeg,image/webp"
               className={inputClass}
+              disabled
             />
+
             <p className="mt-2 text-xs text-slate-500">
-              JPG, PNG or WebP. Image upload will be enabled with backend storage.
+              Image upload will be enabled after backend storage is
+              implemented.
             </p>
           </div>
 
@@ -242,11 +314,12 @@ export default function PostPage() {
             <h3 className="font-bold text-amber-950">
               Trust & Safety Notice
             </h3>
+
             <p className="mt-2 text-sm leading-6 text-amber-900">
               Provide accurate channel information. Never share passwords,
               OTPs, recovery codes or private access credentials.
-              Any ownership transfer must be reviewed for platform
-              policy compliance and applicable legal requirements.
+              Any ownership transfer must first be reviewed for platform
+              policy compliance, applicable legal requirements and security.
             </p>
           </div>
 
@@ -258,16 +331,110 @@ export default function PostPage() {
           </button>
 
           {submitted && (
-            <div
-              role="status"
-              className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"
-            >
-              <strong>Demo Preview Ready.</strong>
-              <p>
-                Your form information passed basic browser validation.
-                Nothing has been published or uploaded. Backend and
-                compliance review are required before publishing.
-              </p>
+            <div className="space-y-4">
+              <div
+                role="status"
+                className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"
+              >
+                <strong>Demo Preview Ready.</strong>
+                <p>
+                  Your information passed basic browser validation.
+                  Nothing has been published, saved or uploaded.
+                </p>
+              </div>
+
+              <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
+                <div className="flex items-center justify-between bg-gradient-to-r from-slate-950 to-blue-800 p-5 text-white">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-blue-200">
+                      CHEER-BEWA MARKETPLACE
+                    </p>
+
+                    <h2 className="mt-2 text-xl font-black">
+                      Listing Preview
+                    </h2>
+                  </div>
+
+                  <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-amber-950">
+                    DEMO
+                  </span>
+                </div>
+
+                <div className="space-y-5 p-5 sm:p-7">
+                  <div>
+                    <p className="text-sm font-semibold text-blue-700">
+                      {form.platform} · {form.niche}
+                    </p>
+
+                    <h3 className="mt-2 break-words text-2xl font-black text-slate-900">
+                      {form.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-slate-500">
+                      📍 {form.location}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl bg-slate-50 p-4">
+                      <p className="text-xs text-slate-500">
+                        Followers
+                      </p>
+
+                      <p className="mt-1 text-xl font-black text-slate-900">
+                        {Number(form.followers).toLocaleString()}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-slate-50 p-4">
+                      <p className="text-xs text-slate-500">
+                        Engagement
+                      </p>
+
+                      <p className="mt-1 text-xl font-black text-slate-900">
+                        {form.engagement
+                          ? `${form.engagement}%`
+                          : "Not provided"}
+                      </p>
+                    </div>
+
+                    <div className="col-span-2 rounded-2xl bg-blue-50 p-4 sm:col-span-1">
+                      <p className="text-xs text-blue-700">
+                        Expected Price
+                      </p>
+
+                      <p className="mt-1 break-words text-xl font-black text-blue-800">
+                        {form.price
+                          ? `ETB ${Number(form.price).toLocaleString()}`
+                          : "Price not specified"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-slate-900">
+                      About this Channel
+                    </h4>
+
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">
+                      {form.description}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                    <p className="text-sm font-bold text-amber-950">
+                      Trust & Safety
+                    </p>
+
+                    <p className="mt-1 text-xs leading-6 text-amber-900">
+                      Demo information only. No ownership or account
+                      transfer is approved or guaranteed. Platform policy,
+                      legal and security reviews are required before any
+                      transfer.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
           )}
         </form>
