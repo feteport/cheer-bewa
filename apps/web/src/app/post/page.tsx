@@ -1,108 +1,290 @@
+
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 
 export default function PostPage() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const [form, setForm] = useState({
+    platform: "",
+    title: "",
+    niche: "",
+    followers: "",
+    engagement: "",
+    price: "",
+    location: "",
+    description: "",
+  });
+
+  function handleChange(
+    event: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) {
+    setForm({
+      ...form,
+      [event.target.name]: event.target.value,
+    });
+    setSubmitted(false);
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
+
+  const inputClass =
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+
   return (
-    <main className="min-h-screen bg-slate-50 p-5">
-      <header className="mb-8">
-        <Link href="/" className="font-bold text-blue-700">
-          ⭐ CHEER-BEWA
-        </Link>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-5">
+          <Link href="/" className="text-xl font-black text-blue-700">
+            ⭐ CHEER-BEWA
+          </Link>
+          <Link
+            href="/marketplace"
+            className="text-sm font-semibold text-slate-600 hover:text-blue-700"
+          >
+            Marketplace →
+          </Link>
+        </div>
       </header>
 
-      <h1 className="text-2xl font-bold text-slate-900">
-        Create a Listing
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        Share your products or services with Ethiopia.
-      </p>
-
-      <form className="mt-6 space-y-5">
-        <div>
-          <label className="mb-2 block font-semibold">
-            Listing Type
-          </label>
-          <select
-            className="w-full rounded-xl border bg-white p-3"
-            defaultValue=""
-          >
-            <option value="" disabled>
-              Select listing type
-            </option>
-            <option value="product">Product</option>
-            <option value="service">Service</option>
-          </select>
+      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 px-4 py-12 text-white">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-sm font-bold uppercase tracking-widest text-blue-300">
+            CHEER-BEWA MARKETPLACE
+          </p>
+          <h1 className="mt-3 text-3xl font-black sm:text-4xl">
+            Create Your Channel Listing
+          </h1>
+          <p className="mt-4 max-w-2xl leading-7 text-blue-100">
+            Showcase your social media channel and connect with
+            potential audiences, advertisers and collaborators.
+          </p>
         </div>
+      </section>
 
-        <div>
-          <label className="mb-2 block font-semibold">
-            Title
-          </label>
-          <input
-            type="text"
-            placeholder="What are you offering?"
-            className="w-full rounded-xl border bg-white p-3"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block font-semibold">
-            Description
-          </label>
-          <textarea
-            rows={5}
-            placeholder="Describe your product or service..."
-            className="w-full rounded-xl border bg-white p-3"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block font-semibold">
-            Price (ETB)
-          </label>
-          <input
-            type="number"
-            min="0"
-            placeholder="Enter price"
-            className="w-full rounded-xl border bg-white p-3"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block font-semibold">
-            Location
-          </label>
-          <input
-            type="text"
-            placeholder="City or town"
-            className="w-full rounded-xl border bg-white p-3"
-          />
-        </div>
-
-        <div>
-          <label className="mb-2 block font-semibold">
-            Upload Images
-          </label>
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            className="w-full rounded-xl border bg-white p-3"
-          />
-        </div>
-
-        <button
-          type="button"
-          disabled
-          className="w-full rounded-xl bg-blue-700 p-4 font-semibold text-white opacity-60"
+      <section className="mx-auto max-w-4xl px-4 py-9">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
         >
-          Publish Listing — Coming Soon
-        </button>
-      </form>
+          <div>
+            <h2 className="text-xl font-bold">Channel Information</h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Tell people about the channel you are listing.
+            </p>
+          </div>
 
-      <Link href="/" className="mt-8 inline-block text-blue-700">
-        ← Back to Home
-      </Link>
+          <div>
+            <label className="mb-2 block text-sm font-semibold">
+              Social Media Platform *
+            </label>
+            <select
+              name="platform"
+              required
+              value={form.platform}
+              onChange={handleChange}
+              className={inputClass}
+            >
+              <option value="">Select platform</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Telegram">Telegram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Instagram">Instagram</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold">
+              Channel Name / Listing Title *
+            </label>
+            <input
+              name="title"
+              required
+              maxLength={100}
+              value={form.title}
+              onChange={handleChange}
+              placeholder="e.g. Ethiopian Technology Channel"
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold">
+              Category / Niche *
+            </label>
+            <select
+              name="niche"
+              required
+              value={form.niche}
+              onChange={handleChange}
+              className={inputClass}
+            >
+              <option value="">Select category</option>
+              <option value="Technology">Technology</option>
+              <option value="Business">Business</option>
+              <option value="Education">Education</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="News">News</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Sports">Sports</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Followers / Subscribers *
+              </label>
+              <input
+                name="followers"
+                type="number"
+                min="0"
+                required
+                value={form.followers}
+                onChange={handleChange}
+                placeholder="e.g. 25000"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Engagement Rate (%)
+              </label>
+              <input
+                name="engagement"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                value={form.engagement}
+                onChange={handleChange}
+                placeholder="e.g. 8.5"
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Expected Price (ETB)
+              </label>
+              <input
+                name="price"
+                type="number"
+                min="0"
+                value={form.price}
+                onChange={handleChange}
+                placeholder="Enter indicative price"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold">
+                Location *
+              </label>
+              <input
+                name="location"
+                required
+                value={form.location}
+                onChange={handleChange}
+                placeholder="e.g. Addis Ababa"
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold">
+              Channel Description *
+            </label>
+            <textarea
+              name="description"
+              required
+              rows={5}
+              maxLength={2000}
+              value={form.description}
+              onChange={handleChange}
+              placeholder="Describe your audience, content, activity and channel strengths..."
+              className={inputClass}
+            />
+            <p className="mt-1 text-right text-xs text-slate-400">
+              {form.description.length}/2000
+            </p>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold">
+              Channel Image
+            </label>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className={inputClass}
+            />
+            <p className="mt-2 text-xs text-slate-500">
+              JPG, PNG or WebP. Image upload will be enabled with backend storage.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <h3 className="font-bold text-amber-950">
+              Trust & Safety Notice
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-amber-900">
+              Provide accurate channel information. Never share passwords,
+              OTPs, recovery codes or private access credentials.
+              Any ownership transfer must be reviewed for platform
+              policy compliance and applicable legal requirements.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-blue-700 px-5 py-4 font-bold text-white transition hover:bg-blue-800"
+          >
+            Preview Listing
+          </button>
+
+          {submitted && (
+            <div
+              role="status"
+              className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"
+            >
+              <strong>Demo Preview Ready.</strong>
+              <p>
+                Your form information passed basic browser validation.
+                Nothing has been published or uploaded. Backend and
+                compliance review are required before publishing.
+              </p>
+            </div>
+          )}
+        </form>
+
+        <div className="py-7 text-center">
+          <Link
+            href="/marketplace"
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            ← Back to Marketplace
+          </Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">
+        © 2026 CHEER-BEWA. Discover. Connect. Grow.
+      </footer>
     </main>
   );
 }
